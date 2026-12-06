@@ -140,10 +140,12 @@ function fiyatYazisi(firsat) {
     return `<strong>$${firsat.salePrice}</strong>`;
 }
 
-// "RPG, Açık Dünya" gibi metni virgülden bölüp her birini etiket kutusu yapar
+// "RPG, Açık Dünya" gibi metni virgülden bölüp her birini etiket bağlantısı yapar.
+// Etikete tıklanınca oyunlar sayfası o etikete sahip oyunları listeler (oyunlar.html?etiket=RPG)
 function etiketHTML(metin) {
     return metin.split(",").map(function (etiket) {
-        return `<span class="etiket">${etiket.trim()}</span>`;
+        const ad = etiket.trim();
+        return `<a class="etiket" href="oyunlar.html?etiket=${encodeURIComponent(ad)}" title="${ad} etiketli oyunları göster">${ad}</a>`;
     }).join("");
 }
 
@@ -337,7 +339,7 @@ if (!oyun) {
 
         <div class="container detay-duzen">
             <div class="detay-ana">
-                <section class="detay-bolum">
+                <section class="detay-bolum" id="inceleme">
                     <h2>İnceleme</h2>
                     <p>${oyun.inceleme}</p>
                     <div class="arti-eksi">
@@ -372,6 +374,12 @@ if (!oyun) {
     pencereOlaylariniBagla();
     slaytiBaslat();
     fiyatlariGetir();
+
+    // Sayfa JavaScript ile oluştuğu için adresteki #inceleme gibi bir hedefe elle kaydırılır
+    if (window.location.hash) {
+        const hedef = document.getElementById(window.location.hash.slice(1));
+        if (hedef) hedef.scrollIntoView();
+    }
 
     // Favori butonuna tıklanınca oyun favorilere eklenir ya da çıkarılır
     document.getElementById("favoriBtn").addEventListener("click", function () {

@@ -15,6 +15,12 @@ const oyunlar = [
         magazalar: [
             { ad: "Steam", url: "https://store.steampowered.com/app/1245620/" }
         ],
+        // puan listesindeki site adlarına tıklanınca açılan sayfalar
+        puanSayfalari: {
+            metacritic: "https://www.metacritic.com/game/elden-ring/",
+            ign: "https://www.ign.com/games/elden-ring",
+            gamespot: "https://www.gamespot.com/games/elden-ring/"
+        },
         ozet: "Ara Diyarlar'da geçen, zorluğu ve keşif özgürlüğüyle öne çıkan açık dünya aksiyon RPG.",
         inceleme: "Elden Ring, FromSoftware'in bildiğimiz zorlu dövüş sistemini kocaman bir açık dünyaya taşıyor. Haritada nereye gideceğinizi size kimse söylemiyor; bir mağaraya girip saatlerce kaybolabiliyorsunuz. Boss savaşları yine oyunun en güçlü yanı. Zorlanan oyuncular için Ruh Çağırma sistemi işleri biraz kolaylaştırıyor ama oyun yine de sabır istiyor.",
         artilar: ["Keşfetmesi çok keyifli bir dünya", "Akılda kalan boss savaşları"],
@@ -40,6 +46,12 @@ const oyunlar = [
             { ad: "Epic Games", url: "https://store.epicgames.com/tr/p/the-witcher-3-wild-hunt" },
             { ad: "GOG", url: "https://www.gog.com/en/game/the_witcher_3_wild_hunt_game_of_the_year_edition" }
         ],
+        // puan listesindeki site adlarına tıklanınca açılan sayfalar
+        puanSayfalari: {
+            metacritic: "https://www.metacritic.com/game/the-witcher-3-wild-hunt/",
+            ign: "https://www.ign.com/games/the-witcher-3-wild-hunt",
+            gamespot: "https://www.gamespot.com/games/the-witcher-3-wild-hunt/"
+        },
         ozet: "Canavar avcısı Geralt'ın kayıp kızı Ciri'yi aradığı, yan görevleriyle ünlü hikaye odaklı RPG.",
         inceleme: "Aradan yıllar geçmesine rağmen The Witcher 3 hâlâ hikaye anlatımında çıtayı belirleyen oyunlardan biri. Sıradan görünen bir yan görev bile beklenmedik bir yere bağlanabiliyor. Dövüş sistemi biraz hantal kalsa da karakterler ve verilen kararların sonuçları bunu fazlasıyla telafi ediyor. İki ek paketi de en az ana oyun kadar iyi.",
         artilar: ["Çok iyi yazılmış yan görevler", "İki güçlü ek paket"],
@@ -64,6 +76,12 @@ const oyunlar = [
             { ad: "Steam", url: "https://store.steampowered.com/app/1174180/" },
             { ad: "Epic Games", url: "https://store.epicgames.com/tr/p/red-dead-redemption-2" }
         ],
+        // puan listesindeki site adlarına tıklanınca açılan sayfalar
+        puanSayfalari: {
+            metacritic: "https://www.metacritic.com/game/red-dead-redemption-2/",
+            ign: "https://www.ign.com/games/red-dead-redemption-2",
+            gamespot: "https://www.gamespot.com/games/red-dead-redemption-2/"
+        },
         ozet: "1899 Amerika'sında Van der Linde çetesinin dağılışını Arthur Morgan'ın gözünden anlatan western macerası.",
         inceleme: "Red Dead Redemption 2, ayrıntıya gösterilen özenle insanı şaşırtan bir oyun. Kasabalardaki insanların günlük rutinleri, hava durumu, hayvanlar... Her şey yaşayan bir dünya hissi veriyor. Arthur Morgan'ın hikayesi son yılların en iyi karakter hikayelerinden. Yavaş temposu herkese göre olmayabilir; özellikle ilk saatler sabır istiyor.",
         artilar: ["İnanılmaz detaylı bir dünya", "Arthur Morgan'ın etkileyici hikayesi"],
@@ -88,6 +106,12 @@ const oyunlar = [
             { ad: "Steam", url: "https://store.steampowered.com/app/1086940/" },
             { ad: "GOG", url: "https://www.gog.com/en/game/baldurs_gate_iii" }
         ],
+        // puan listesindeki site adlarına tıklanınca açılan sayfalar
+        puanSayfalari: {
+            metacritic: "https://www.metacritic.com/game/baldurs-gate-3/",
+            ign: "https://www.ign.com/games/baldurs-gate-iii",
+            gamespot: "https://www.gamespot.com/games/baldurs-gate-3/"
+        },
         ozet: "Dungeons & Dragons kurallarına dayanan, seçimlerin hikayeyi tamamen değiştirdiği sıra tabanlı RPG.",
         inceleme: "Baldur's Gate 3, oyuncuya gerçekten özgürlük veren nadir RPG'lerden. Bir sorunu kılıçla, ikna ederek, gizlice ya da hiç akla gelmeyecek bir yolla çözebiliyorsunuz ve oyun hepsine cevap veriyor. Sıra tabanlı savaşlar taktiksel ve eğlenceli. Arkadaşlarla co-op oynamak ayrı bir keyif. Üçüncü perdede performans biraz düşüyor.",
         artilar: ["Her seçimin bir karşılığı var", "Derin ve eğlenceli savaş sistemi"],
@@ -113,6 +137,12 @@ const oyunlar = [
             { ad: "Epic Games", url: "https://store.epicgames.com/tr/p/cyberpunk-2077" },
             { ad: "GOG", url: "https://www.gog.com/en/game/cyberpunk_2077" }
         ],
+        // puan listesindeki site adlarına tıklanınca açılan sayfalar
+        puanSayfalari: {
+            metacritic: "https://www.metacritic.com/game/cyberpunk-2077/",
+            ign: "https://www.ign.com/games/cyberpunk-2077",
+            gamespot: "https://www.gamespot.com/games/cyberpunk-2077/"
+        },
         ozet: "Night City'de paralı asker V olarak ölümsüzlüğün anahtarı olan bir çipin peşine düştüğünüz bilim kurgu RPG.",
         inceleme: "Cyberpunk 2077 çıkışta ciddi hatalarla gelse de güncellemeler ve 2.0 yamasıyla bambaşka bir oyuna dönüştü. Night City görsel olarak çok etkileyici ve ana hikaye, özellikle Johnny Silverhand ile olan ilişki, oldukça güçlü. Yetenek ağacı yenilendikten sonra farklı oyun tarzları gerçekten işe yarıyor. Yine de şehir, ilk bakışta göründüğü kadar canlı değil.",
         artilar: ["Etkileyici şehir tasarımı", "Güçlü ana hikaye ve karakterler"],
@@ -138,6 +168,12 @@ const oyunlar = [
             { ad: "Epic Games", url: "https://store.epicgames.com/tr/p/god-of-war" },
             { ad: "GOG", url: "https://www.gog.com/en/game/god_of_war" }
         ],
+        // puan listesindeki site adlarına tıklanınca açılan sayfalar
+        puanSayfalari: {
+            metacritic: "https://www.metacritic.com/game/god-of-war/",
+            ign: "https://www.ign.com/games/god-of-war",
+            gamespot: "https://www.gamespot.com/games/god-of-war/"
+        },
         ozet: "Kratos'un oğlu Atreus ile birlikte İskandinav diyarlarında çıktığı, baba-oğul ilişkisine odaklanan macera.",
         inceleme: "God of War, seriyi tamamen yeniden yorumluyor. Kamera artık omuz üstünde ve oyun baştan sona tek bir kesme olmadan akıyor. Leviathan baltasını fırlatıp geri çağırmak hiç sıkmayan bir his. Kratos ile Atreus arasındaki ilişki oyunun kalbi. Bulmacalar ve yan içerikler de dozunda.",
         artilar: ["Kesintisiz ve sinematik anlatım", "Tatmin edici dövüş sistemi"],
@@ -162,6 +198,12 @@ const oyunlar = [
             { ad: "Steam", url: "https://store.steampowered.com/app/367520/" },
             { ad: "GOG", url: "https://www.gog.com/en/game/hollow_knight" }
         ],
+        // puan listesindeki site adlarına tıklanınca açılan sayfalar
+        puanSayfalari: {
+            metacritic: "https://www.metacritic.com/game/hollow-knight/",
+            ign: "https://www.ign.com/games/hollow-knight",
+            gamespot: "https://www.gamespot.com/games/hollow-knight/"
+        },
         ozet: "Böceklerin yaşadığı terk edilmiş Hallownest krallığının derinliklerinde geçen el çizimi bir metroidvania.",
         inceleme: "Hollow Knight, küçük bir ekipten çıkmasına rağmen hem büyüklüğü hem kalitesiyle şaşırtıyor. El çizimi grafikler ve müzikler çok atmosferik. Harita sistemi başta zorlasa da keşfetme hissini güçlendiriyor. Kontroller çok hassas, bu yüzden zor bölümlerde ölünce suçu oyuna atamıyorsunuz. Fiyatına göre sunduğu içerik inanılmaz.",
         artilar: ["Atmosferik sanat tarzı ve müzikler", "Uygun fiyata çok fazla içerik"],
@@ -186,6 +228,12 @@ const oyunlar = [
             { ad: "Steam", url: "https://store.steampowered.com/app/1145360/" },
             { ad: "Epic Games", url: "https://store.epicgames.com/tr/p/hades" }
         ],
+        // puan listesindeki site adlarına tıklanınca açılan sayfalar
+        puanSayfalari: {
+            metacritic: "https://www.metacritic.com/game/hades/",
+            ign: "https://www.ign.com/games/hades",
+            gamespot: "https://www.gamespot.com/games/hades/"
+        },
         ozet: "Yeraltı tanrısı Hades'in oğlu Zagreus'un babasının diyarından kaçmaya çalıştığı roguelike aksiyon oyunu.",
         inceleme: "Hades, roguelike türünün en büyük sorunu olan 'her öldüğünde baştan başla' sıkıntısını hikayeyle çözüyor. Her ölümden sonra karakterlerle yeni diyaloglar açılıyor, bu da tekrar denemeyi istekli hale getiriyor. Dövüşler hızlı ve akıcı, tanrıların verdiği güçlerle her deneme farklı geçiyor. Seslendirme ve müzikler de çok başarılı.",
         artilar: ["Her denemede değişen akıcı dövüşler", "Ölümü ödüllendiren hikaye yapısı"],

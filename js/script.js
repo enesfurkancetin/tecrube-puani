@@ -47,6 +47,15 @@ function kapakHTML(oyun, tip) {
     return `<img src="images/oyunlar/${oyun.gorsel}-${dosya}.jpg" alt="${oyun.ad} kapak görseli" class="kapak kapak-${dosya}" loading="lazy">`;
 }
 
+// Site adına tıklanınca açılacak adres: bizim puanımız kendi incelememize,
+// diğerleri o sitenin oyun sayfasına gider (adresler data.js'de puanSayfalari içinde)
+function siteBaglantisi(oyun, site) {
+    if (site.kod === "tecrubePuani") {
+        return `<a href="oyun.html?id=${oyun.id}#inceleme" class="site-adi">${site.ad}</a>`;
+    }
+    return `<a href="${oyun.puanSayfalari[site.kod]}" class="site-adi" target="_blank" rel="noopener">${site.ad} <span class="dis-ok" aria-hidden="true">&#8599;</span></a>`;
+}
+
 // Kenardaki puan listesini oluşturur (her site için bir satır)
 function puanListesiHTML(oyun) {
     let html = "";
@@ -58,7 +67,7 @@ function puanListesiHTML(oyun) {
 
         html += `
             <li class="puan-satir${bizimSite}">
-                <span class="site-adi">${site.ad}</span>
+                ${siteBaglantisi(oyun, site)}
                 <span class="puan-kutu ${puanRengi(puan, site.ust)}" title="${site.ust} üzerinden">${puan}</span>
             </li>`;
     }
