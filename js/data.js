@@ -25,7 +25,7 @@ const oyunlar = [
         inceleme: "Elden Ring, FromSoftware'in bildiğimiz zorlu dövüş sistemini kocaman bir açık dünyaya taşıyor. Haritada nereye gideceğinizi size kimse söylemiyor; bir mağaraya girip saatlerce kaybolabiliyorsunuz. Boss savaşları yine oyunun en güçlü yanı. Zorlanan oyuncular için Ruh Çağırma sistemi işleri biraz kolaylaştırıyor ama oyun yine de sabır istiyor.",
         artilar: ["Keşfetmesi çok keyifli bir dünya", "Akılda kalan boss savaşları"],
         eksiler: ["Yeni oyuncular için sert bir başlangıç", "PC sürümünde ara ara takılmalar"],
-        puanlar: { tecrubePuani: 96, metacritic: 94, ign: 10, gamespot: 10 },
+        puanlar: { tecrubePuani: 96, metacritic: 96, ign: 10, gamespot: 10 },
         gereksinim: {
             min: { isletim: "Windows 10", islemci: "Intel Core i5-8400 / AMD Ryzen 3 3300X", bellek: "12 GB RAM", ekran: "NVIDIA GTX 1060 3 GB / AMD RX 580 4 GB", depolama: "60 GB" },
             onerilen: { isletim: "Windows 10/11", islemci: "Intel Core i7-8700K / AMD Ryzen 5 3600X", bellek: "16 GB RAM", ekran: "NVIDIA GTX 1070 8 GB / AMD RX Vega 56", depolama: "60 GB" }
@@ -56,7 +56,7 @@ const oyunlar = [
         inceleme: "Aradan yıllar geçmesine rağmen The Witcher 3 hâlâ hikaye anlatımında çıtayı belirleyen oyunlardan biri. Sıradan görünen bir yan görev bile beklenmedik bir yere bağlanabiliyor. Dövüş sistemi biraz hantal kalsa da karakterler ve verilen kararların sonuçları bunu fazlasıyla telafi ediyor. İki ek paketi de en az ana oyun kadar iyi.",
         artilar: ["Çok iyi yazılmış yan görevler", "İki güçlü ek paket"],
         eksiler: ["Dövüşler zamanla tekdüzeleşiyor", "Envanter yönetimi karışık"],
-        puanlar: { tecrubePuani: 95, metacritic: 93, ign: 9.3, gamespot: 10 },
+        puanlar: { tecrubePuani: 95, metacritic: 92, ign: 9.3, gamespot: 9 },
         gereksinim: {
             min: { isletim: "Windows 11 64-bit", islemci: "Intel Core i5-8400 / AMD Ryzen 5 2600", bellek: "12 GB RAM", ekran: "NVIDIA GTX 1660 / AMD RX 5500 XT 8 GB", depolama: "60 GB (SSD)" },
             onerilen: { isletim: "Windows 11 64-bit", islemci: "Intel Core i7-8700K / AMD Ryzen 5 3600X", bellek: "16 GB RAM", ekran: "NVIDIA RTX 2060 Super / AMD RX 6600 XT", depolama: "60 GB (SSD)" }
@@ -86,7 +86,7 @@ const oyunlar = [
         inceleme: "Red Dead Redemption 2, ayrıntıya gösterilen özenle insanı şaşırtan bir oyun. Kasabalardaki insanların günlük rutinleri, hava durumu, hayvanlar... Her şey yaşayan bir dünya hissi veriyor. Arthur Morgan'ın hikayesi son yılların en iyi karakter hikayelerinden. Yavaş temposu herkese göre olmayabilir; özellikle ilk saatler sabır istiyor.",
         artilar: ["İnanılmaz detaylı bir dünya", "Arthur Morgan'ın etkileyici hikayesi"],
         eksiler: ["Ağır tempo ve uzun animasyonlar", "Görevler fazla kısıtlayıcı"],
-        puanlar: { tecrubePuani: 94, metacritic: 93, ign: 10, gamespot: 10 },
+        puanlar: { tecrubePuani: 94, metacritic: 97, ign: 10, gamespot: 9 },
         gereksinim: {
             min: { isletim: "Windows 10 64-bit", islemci: "Intel Core i5-2500K / AMD FX-6300", bellek: "8 GB RAM", ekran: "NVIDIA GTX 770 2 GB / AMD R9 280 3 GB", depolama: "150 GB" },
             onerilen: { isletim: "Windows 10 64-bit", islemci: "Intel Core i7-4770K / AMD Ryzen 5 1500X", bellek: "12 GB RAM", ekran: "NVIDIA GTX 1060 6 GB / AMD RX 480 4 GB", depolama: "150 GB" }
@@ -116,7 +116,7 @@ const oyunlar = [
         inceleme: "Baldur's Gate 3, oyuncuya gerçekten özgürlük veren nadir RPG'lerden. Bir sorunu kılıçla, ikna ederek, gizlice ya da hiç akla gelmeyecek bir yolla çözebiliyorsunuz ve oyun hepsine cevap veriyor. Sıra tabanlı savaşlar taktiksel ve eğlenceli. Arkadaşlarla co-op oynamak ayrı bir keyif. Üçüncü perdede performans biraz düşüyor.",
         artilar: ["Her seçimin bir karşılığı var", "Derin ve eğlenceli savaş sistemi"],
         eksiler: ["Üçüncü perdede performans düşüşü", "Arayüz başta kalabalık geliyor"],
-        puanlar: { tecrubePuani: 97, metacritic: 96, ign: 10, gamespot: 9 },
+        puanlar: { tecrubePuani: 97, metacritic: 96, ign: 10, gamespot: 10 },
         gereksinim: {
             min: { isletim: "Windows 10 64-bit", islemci: "Intel Core i5-4690 / AMD FX 8350", bellek: "8 GB RAM", ekran: "NVIDIA GTX 970 / AMD RX 480 4 GB", depolama: "150 GB (SSD gerekli)" },
             onerilen: { isletim: "Windows 10 64-bit", islemci: "Intel Core i7-8700K / AMD Ryzen 5 3600", bellek: "16 GB RAM", ekran: "NVIDIA RTX 2060 Super / AMD RX 5700 XT", depolama: "150 GB (SSD gerekli)" }
@@ -147,7 +147,7 @@ const oyunlar = [
         inceleme: "Cyberpunk 2077 çıkışta ciddi hatalarla gelse de güncellemeler ve 2.0 yamasıyla bambaşka bir oyuna dönüştü. Night City görsel olarak çok etkileyici ve ana hikaye, özellikle Johnny Silverhand ile olan ilişki, oldukça güçlü. Yetenek ağacı yenilendikten sonra farklı oyun tarzları gerçekten işe yarıyor. Yine de şehir, ilk bakışta göründüğü kadar canlı değil.",
         artilar: ["Etkileyici şehir tasarımı", "Güçlü ana hikaye ve karakterler"],
         eksiler: ["Yüksek sistem gereksinimi", "Dünyadaki etkileşim sınırlı"],
-        puanlar: { tecrubePuani: 84, metacritic: 86, ign: 9, gamespot: 7 },
+        puanlar: { tecrubePuani: 84, metacritic: 86, ign: 9, gamespot: 10 },
         gereksinim: {
             min: { isletim: "Windows 10 64-bit", islemci: "Intel Core i7-6700 / AMD Ryzen 5 1600", bellek: "12 GB RAM", ekran: "NVIDIA GTX 1060 6 GB / AMD RX 580 8 GB", depolama: "70 GB (SSD gerekli)" },
             onerilen: { isletim: "Windows 10 64-bit", islemci: "Intel Core i7-12700 / AMD Ryzen 7 7800X3D", bellek: "16 GB RAM", ekran: "NVIDIA RTX 2060 Super / AMD RX 5700 XT", depolama: "70 GB (SSD gerekli)" }
@@ -178,7 +178,7 @@ const oyunlar = [
         inceleme: "God of War, seriyi tamamen yeniden yorumluyor. Kamera artık omuz üstünde ve oyun baştan sona tek bir kesme olmadan akıyor. Leviathan baltasını fırlatıp geri çağırmak hiç sıkmayan bir his. Kratos ile Atreus arasındaki ilişki oyunun kalbi. Bulmacalar ve yan içerikler de dozunda.",
         artilar: ["Kesintisiz ve sinematik anlatım", "Tatmin edici dövüş sistemi"],
         eksiler: ["Düşman çeşitliliği az", "Bazı bölümler tekrara düşüyor"],
-        puanlar: { tecrubePuani: 94, metacritic: 93, ign: 10, gamespot: 9 },
+        puanlar: { tecrubePuani: 94, metacritic: 94, ign: 10, gamespot: 9 },
         gereksinim: {
             min: { isletim: "Windows 10 64-bit", islemci: "Intel Core i5-2500K / AMD Ryzen 3 1200", bellek: "8 GB RAM", ekran: "NVIDIA GTX 960 4 GB / AMD R9 290X 4 GB", depolama: "70 GB" },
             onerilen: { isletim: "Windows 10 64-bit", islemci: "Intel Core i5-6600K / AMD Ryzen 5 2400G", bellek: "8 GB RAM", ekran: "NVIDIA GTX 1060 6 GB / AMD RX 570 4 GB", depolama: "70 GB" }
@@ -208,7 +208,7 @@ const oyunlar = [
         inceleme: "Hollow Knight, küçük bir ekipten çıkmasına rağmen hem büyüklüğü hem kalitesiyle şaşırtıyor. El çizimi grafikler ve müzikler çok atmosferik. Harita sistemi başta zorlasa da keşfetme hissini güçlendiriyor. Kontroller çok hassas, bu yüzden zor bölümlerde ölünce suçu oyuna atamıyorsunuz. Fiyatına göre sunduğu içerik inanılmaz.",
         artilar: ["Atmosferik sanat tarzı ve müzikler", "Uygun fiyata çok fazla içerik"],
         eksiler: ["Harita sistemi başta zorlayıcı", "Ölünce geri dönüş yolları uzun"],
-        puanlar: { tecrubePuani: 92, metacritic: 87, ign: 9.4, gamespot: 9 },
+        puanlar: { tecrubePuani: 92, metacritic: 90, ign: 9.4, gamespot: 9 },
         gereksinim: {
             min: { isletim: "Windows 10 64-bit", islemci: "Intel Core i3-3240 / AMD FX-4300", bellek: "4 GB RAM", ekran: "NVIDIA GTX 560 Ti 1 GB / AMD HD 7750 1 GB", depolama: "9 GB" },
             onerilen: { isletim: "Windows 10 64-bit", islemci: "Intel Core i5-3470", bellek: "8 GB RAM", ekran: "NVIDIA GTX 1050 2 GB / AMD R9 380 2 GB", depolama: "9 GB" }
