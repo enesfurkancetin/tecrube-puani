@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#5b21b6"/>
+  <text x="32" y="40" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="27" fill="#f5b400" text-anchor="middle">XP</text>
+  <!-- logonun altındaki küçük XP çubuğu -->
+  <rect x="10" y="49" width="44" height="5" fill="#3b3150"/>
+  <rect x="10" y="49" width="30" height="5" fill="#f5b400"/>
+</svg>

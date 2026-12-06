@@ -1,0 +1,2269 @@
+/* ==========================================
+   Tecrübe Puanı - stil dosyası
+   ========================================== */
+
+:root {
+    --siyah: #15121c;          /* hafif mor tonlu siyah */
+    --koyu: #2a2438;
+    --yazi: #1f1d24;
+    --gri: #6b6873;
+    --cizgi: #dddae3;
+    --zemin: #f4f3f6;
+    --beyaz: #ffffff;
+    --vurgu: #5b21b6;          /* XP moru: buton, aktif menü, bağlantılar */
+    --altin: #f5b400;          /* XP altını: logo, XP çubuğu, başlık işaretleri */
+    --xp-bos: #3b3150;         /* XP çubuğunun boş kısmı */
+    --hata-renk: #c8102e;      /* hata mesajları kırmızı kalır */
+    --kart: #ffffff;           /* kutu ve kart arka planı */
+    --cizgi-kalin: #121212;    /* başlık altındaki kalın çizgiler */
+    --input-kenar: #bdbdbd;
+    --hata-zemin: #fff5f5;
+
+    /* Metacritic'tekine benzer puan renkleri */
+    --yesil: #6c3;
+    --sari: #fc3;
+    --kirmizi: #d10000;     /* beyaz yazıyla yeterli kontrast için biraz koyu */
+
+    --baslik-font: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Barlow", "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    background-color: var(--zemin);
+    color: var(--yazi);
+    line-height: 1.55;
+}
+
+a {
+    color: var(--vurgu);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+h1, h2, h3 {
+    font-family: var(--baslik-font);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.container {
+    width: 92%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+/* ---------- Üst menü ---------- */
+.site-header {
+    background-color: var(--siyah);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Menünün altındaki XP çubuğu (oyunlardaki tecrübe çubuğu gibi bölmeli).
+   ::after boş çubuk, ::before dolu kısım. Giriş yapan kullanıcıda doluluk,
+   kullanıcının seviye ilerlemesini gösterir (--xp-doluluk, oturum.js ayarlar). */
+.site-header::after {
+    content: "";
+    display: block;
+    height: 5px;
+    background: repeating-linear-gradient(90deg, var(--xp-bos) 0 38px, var(--siyah) 38px 40px);
+}
+
+.site-header::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 1;
+    height: 5px;
+    width: var(--xp-doluluk, 100%);
+    background: repeating-linear-gradient(90deg, var(--altin) 0 38px, var(--siyah) 38px 40px);
+    animation: xpDolma 1.2s ease-out;
+}
+
+@keyframes xpDolma {
+    from { width: 0; }
+}
+
+.header-ic {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 58px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--beyaz);
+    font-family: var(--baslik-font);
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.logo img {
+    width: 30px;
+    height: 30px;
+}
+
+.logo b {
+    font-weight: 700;
+    color: var(--altin);
+}
+
+.nav ul {
+    display: flex;
+    list-style: none;
+}
+
+.nav a {
+    display: block;
+    padding: 0 16px;
+    line-height: 58px;
+    color: #cfcfcf;
+    text-decoration: none;
+    font-family: var(--baslik-font);
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.nav a:hover {
+    color: var(--beyaz);
+    background-color: var(--koyu);
+}
+
+.nav a.active {
+    color: var(--beyaz);
+    background-color: var(--vurgu);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: 1px solid #555;
+    color: var(--beyaz);
+    font-size: 1.3rem;
+    padding: 0 10px;
+    cursor: pointer;
+}
+
+/* ---------- Genel parçalar ---------- */
+.btn {
+    display: inline-block;
+    background-color: var(--vurgu);
+    color: var(--beyaz);
+    border: none;
+    padding: 10px 20px;
+    font-family: var(--baslik-font);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--siyah);
+}
+
+.btn-tam {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* bölüm başlıkları: altı kalın siyah çizgili, büyük harf */
+.kutu-baslik {
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    border-bottom: 3px solid var(--cizgi-kalin);
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+}
+
+.bolum {
+    padding: 30px 0;
+}
+
+.bolum-koyu {
+    background-color: var(--kart);
+    border-top: 1px solid var(--cizgi);
+    border-bottom: 1px solid var(--cizgi);
+}
+
+.bolum-baslik {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.bolum-aciklama {
+    color: var(--gri);
+    margin-bottom: 16px;
+}
+
+.sayfa-baslik {
+    padding: 28px 0 0;
+}
+
+.sayfa-baslik .container {
+    border-bottom: 3px solid var(--cizgi-kalin);
+    padding-bottom: 10px;
+}
+
+.sayfa-baslik h1 {
+    font-size: 2.4rem;
+    text-transform: uppercase;
+}
+
+.sayfa-baslik p {
+    color: var(--gri);
+}
+
+.kucuk-not {
+    font-size: 0.82rem;
+    color: var(--gri);
+    margin-top: 10px;
+}
+
+/* sadece ekran okuyucular için (görsel olarak gizli) */
+.gizli {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.bos-mesaj {
+    color: var(--gri);
+    font-size: 0.92rem;
+}
+
+/* ---------- Puan kutuları ---------- */
+.puan-kutu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-family: var(--baslik-font);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--siyah);
+    flex-shrink: 0;
+}
+
+.puan-kutu.yesil   { background-color: var(--yesil); }
+.puan-kutu.sari    { background-color: var(--sari); }
+.puan-kutu.kirmizi { background-color: var(--kirmizi); color: var(--beyaz); }
+
+.puan-kutu.buyuk {
+    width: 64px;
+    height: 64px;
+    font-size: 2.1rem;
+}
+
+.puan-kutu.kucuk {
+    width: 32px;
+    height: 28px;
+    font-size: 1.05rem;
+}
+
+.puan-listesi {
+    list-style: none;
+}
+
+.puan-satir {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--cizgi);
+}
+
+.puan-satir:last-child {
+    border-bottom: none;
+}
+
+.site-adi {
+    font-size: 0.92rem;
+    color: var(--gri);
+}
+
+/* bizim puanımız daha büyük ve öne çıkık */
+.puan-satir.bizim .site-adi {
+    color: var(--yazi);
+    font-weight: 600;
+}
+
+.puan-satir.bizim .puan-kutu {
+    width: 48px;
+    height: 48px;
+    font-size: 1.6rem;
+}
+
+/* ---------- Kapak görselleri ---------- */
+.kapak {
+    width: 100%;
+    background-color: var(--cizgi);
+    object-fit: cover;
+}
+
+.kapak-kapak {
+    aspect-ratio: 460 / 215;
+}
+
+.kapak-dikey {
+    aspect-ratio: 2 / 3;
+}
+
+/* ---------- Ana sayfa ---------- */
+.ana-duzen {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 32px;
+    padding: 28px 0 40px;
+    align-items: start;
+}
+
+.ana-sol section {
+    margin-bottom: 30px;
+}
+
+.one-cikan {
+    background-color: var(--kart);
+    border: 1px solid var(--cizgi);
+}
+
+.one-cikan img {
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    object-fit: cover;
+}
+
+.one-cikan-bilgi {
+    display: flex;
+    gap: 16px;
+    padding: 16px 18px 18px;
+}
+
+.one-cikan h3 {
+    font-size: 1.9rem;
+}
+
+.one-cikan h3 a {
+    color: var(--yazi);
+    text-decoration: none;
+}
+
+.one-cikan h3 a:hover {
+    color: var(--vurgu);
+}
+
+.tumu-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.yan-kutu {
+    background-color: var(--kart);
+    border: 1px solid var(--cizgi);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+}
+
+.yan-kutu .kutu-baslik {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+}
+
+.sira-listesi {
+    list-style: none;
+    counter-reset: sira;
+}
+
+.sira-listesi li {
+    counter-increment: sira;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--cizgi);
+}
+
+.sira-listesi li:last-child {
+    border-bottom: none;
+}
+
+.sira-listesi li::before {
+    content: counter(sira);
+    font-family: var(--baslik-font);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cizgi);
+    width: 18px;
+}
+
+.sira-listesi a {
+    flex-grow: 1;
+    color: var(--yazi);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.sira-listesi a:hover {
+    color: var(--vurgu);
+}
+
+.favori-alan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.favori-etiket {
+    border: 1px solid var(--cizgi);
+    padding: 3px 10px;
+    font-size: 0.9rem;
+    color: var(--yazi);
+    text-decoration: none;
+}
+
+.favori-etiket:hover {
+    border-color: var(--vurgu);
+    color: var(--vurgu);
+}
+
+.renk-aciklama {
+    list-style: none;
+    display: flex;
+    gap: 14px;
+    font-size: 0.9rem;
+}
+
+.renk-aciklama li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.renk-aciklama .puan-kutu {
+    width: 36px;
+    height: 26px;
+    font-size: 0.95rem;
+}
+
+/* ---------- Oyun kartı (liste satırı) ---------- */
+.oyun-liste {
+    display: flex;
+    flex-direction: column;
+}
+
+.oyun-kart {
+    display: grid;
+    grid-template-columns: 220px 1fr 170px;
+    gap: 18px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--cizgi);
+    align-items: start;
+}
+
+.oyun-kart:first-child {
+    padding-top: 0;
+}
+
+.kart-kapak-link,
+.one-cikan > a {
+    display: block;
+    overflow: hidden;
+}
+
+/* listedeki kapaklar ve öne çıkan görsel üstüne gelince yakınlaşır */
+.kart-kapak-link img,
+.one-cikan > a img {
+    transition: transform 0.4s ease;
+}
+
+.kart-kapak-link:hover img,
+.one-cikan > a:hover img {
+    transform: scale(1.06);
+}
+
+.kart-bilgi h3 {
+    font-size: 1.5rem;
+}
+
+.kart-bilgi h3 a {
+    color: var(--yazi);
+    text-decoration: none;
+}
+
+.kart-bilgi h3 a:hover {
+    color: var(--vurgu);
+}
+
+.kart-meta {
+    color: var(--gri);
+    font-size: 0.88rem;
+    margin-bottom: 6px;
+}
+
+.kart-ozet {
+    margin-bottom: 6px;
+}
+
+.kart-magazalar {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: var(--gri);
+}
+
+.kart-magazalar a {
+    color: var(--yazi);
+    font-weight: 600;
+}
+
+.kart-magazalar a:hover {
+    color: var(--vurgu);
+}
+
+.detay-link {
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.kart-puanlar {
+    border-left: 1px solid var(--cizgi);
+    padding-left: 14px;
+}
+
+.kart-puanlar .puan-satir {
+    padding: 3px 0;
+    border-bottom: none;
+}
+
+.kart-puanlar .puan-kutu {
+    width: 34px;
+    height: 30px;
+    font-size: 1.1rem;
+}
+
+.kart-puanlar .puan-satir.bizim .puan-kutu {
+    width: 42px;
+    height: 38px;
+    font-size: 1.4rem;
+}
+
+/* ---------- Oyunlar sayfası ---------- */
+.arac-cubugu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    margin-bottom: 8px;
+}
+
+.filtreler,
+.arama-sirala {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.filtre-btn {
+    background-color: var(--kart);
+    border: 1px solid var(--cizgi);
+    color: var(--yazi);
+    padding: 6px 14px;
+    font-family: var(--baslik-font);
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.filtre-btn:hover {
+    border-color: var(--cizgi-kalin);
+}
+
+.filtre-btn.active {
+    background-color: var(--cizgi-kalin);
+    border-color: var(--cizgi-kalin);
+    color: var(--kart);
+}
+
+.arama,
+.arama-sirala select {
+    border: 1px solid var(--cizgi);
+    background-color: var(--kart);
+    padding: 7px 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.sonuc-bilgi {
+    color: var(--gri);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+}
+
+/* ---------- Oyun detay sayfası ---------- */
+/* üst kısımda oyunun ilk ekran görüntüsü karartılmış arka plan olarak durur */
+.detay-ust {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    padding: 22px 0 26px;
+    color: var(--beyaz);
+}
+
+/* arka plan görselini bulanık değil, çok koyu gösterir; öndeki görseller öne çıksın diye */
+.detay-ust::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(14, 14, 14, 0.88);
+}
+
+.detay-ust-ic {
+    position: relative;
+}
+
+/* Steam mağaza sayfası gibi: solda büyük görsel + küçük resim şeridi, sağda özet */
+.medya-duzen {
+    display: grid;
+    grid-template-columns: 1fr 324px;
+    gap: 16px;
+    margin-top: 14px;
+    align-items: start;
+}
+
+.ana-gorsel {
+    position: relative;
+    display: block;
+    width: 100%;
+    border: none;
+    padding: 0;
+    background-color: #000;
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
+.ana-gorsel img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+/* fareyle üstüne gelince görsel hafifçe yakınlaşır */
+.ana-gorsel:hover img {
+    transform: scale(1.03);
+}
+
+/* görüntü değişince yavaşça belirir ve hafif uzaklaşarak yerine oturur */
+.gecis {
+    animation: belirme 0.6s ease;
+}
+
+@keyframes belirme {
+    from {
+        opacity: 0;
+        transform: scale(1.06);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* otomatik slaytın süresini gösteren ince çubuk */
+.ilerleme {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+#ilerlemeCubugu {
+    display: block;
+    height: 100%;
+    width: 0;
+    background-color: var(--altin);   /* süre çubuğu da XP çubuğu gibi altın */
+}
+
+#ilerlemeCubugu.doluyor {
+    animation: dolma 4s linear;
+}
+
+@keyframes dolma {
+    from { width: 0; }
+    to   { width: 100%; }
+}
+
+.serit {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.serit-oge {
+    flex: 1;
+    border: 2px solid transparent;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.25s, transform 0.25s, border-color 0.25s;
+}
+
+.serit-oge img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.serit-oge:hover {
+    opacity: 1;
+    transform: translateY(-3px);
+}
+
+.serit-oge.secili {
+    border-color: var(--beyaz);
+    opacity: 1;
+}
+
+.ozet-panel {
+    background-color: rgba(0, 0, 0, 0.45);
+    padding: 0 0 14px;
+}
+
+.ozet-metin {
+    padding: 12px 14px 8px;
+    font-size: 0.95rem;
+    color: #e6e6e6;
+}
+
+.bilgi-tablo {
+    width: 100%;
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    border-collapse: collapse;
+}
+
+.bilgi-tablo th,
+.bilgi-tablo td {
+    text-align: left;
+    vertical-align: top;
+    padding: 3px 14px;
+}
+
+.bilgi-tablo th {
+    width: 95px;
+    color: #9a9a9a;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    padding-right: 0;
+}
+
+.etiketler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 0 14px;
+}
+
+.etiket {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ddd;
+    font-size: 0.78rem;
+    padding: 2px 8px;
+}
+
+.ozet-puan {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 14px 0;
+    margin-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-family: var(--baslik-font);
+    font-size: 1.05rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+/* ---------- Satın alma butonları ---------- */
+.satin-al {
+    padding: 14px 14px 0;
+    margin-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.satin-al h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: #9a9a9a;
+    margin-bottom: 8px;
+}
+
+.magaza-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    padding: 9px 12px;
+    color: var(--beyaz);
+    text-decoration: none;
+    font-family: var(--baslik-font);
+    font-size: 1.15rem;
+    font-weight: 700;
+    border-left: 4px solid;
+    background-color: rgba(255, 255, 255, 0.08);
+    transition: background-color 0.2s, padding-left 0.2s;
+}
+
+.magaza-btn span {
+    font-family: "Barlow", Arial, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: #bbb;
+}
+
+.magaza-btn:hover {
+    padding-left: 16px;
+}
+
+.magaza-btn .fiyat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.magaza-btn .fiyat strong {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--beyaz);
+}
+
+.magaza-btn .fiyat s {
+    color: #8a8a8a;
+}
+
+.indirim {
+    background-color: #4c6b22;
+    color: #beee11;
+    font-weight: 600;
+    padding: 0 5px;
+}
+
+/* fiyat gelene kadar dönen küçük halka (yükleniyor göstergesi) */
+.yukleniyor {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #666;
+    border-top-color: var(--beyaz);
+    border-radius: 50%;
+    animation: donme 0.8s linear infinite;
+}
+
+@keyframes donme {
+    to { transform: rotate(360deg); }
+}
+
+.fiyat-bilgi {
+    font-size: 0.75rem;
+    color: #8a8a8a;
+    margin-top: 6px;
+}
+
+.fiyat-bilgi.hata {
+    color: #ff8a80;
+}
+
+/* her mağazanın kendi rengi soldaki çizgide */
+.magaza-steam      { border-left-color: #66c0f4; }
+.magaza-epic-games { border-left-color: #f5f5f5; }
+.magaza-gog        { border-left-color: #b25ed8; }
+
+.magaza-steam:hover      { background-color: #1b2838; }
+.magaza-epic-games:hover { background-color: #2a2a2a; }
+.magaza-gog:hover        { background-color: #4b2264; }
+
+/* oyun adları İngilizce olduğu için büyük harfe çevrilmez (Türkçe'de "i" → "İ" olur) */
+.detay-ust h1 {
+    font-size: 3.2rem;
+    margin-bottom: 6px;
+}
+
+.kirinti {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.kirinti a {
+    color: #ddd;
+}
+
+.detay-meta {
+    color: #d5d5d5;
+    font-size: 0.95rem;
+}
+
+.detay-duzen {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 32px;
+    padding: 28px 0 44px;
+    align-items: start;
+}
+
+.detay-bolum {
+    margin-bottom: 30px;
+}
+
+.detay-bolum h2 {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    border-bottom: 3px solid var(--cizgi-kalin);
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+}
+
+.detay-bolum > p {
+    font-size: 1.05rem;
+}
+
+.arti-eksi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.artilar,
+.eksiler {
+    background-color: var(--kart);
+    border: 1px solid var(--cizgi);
+    border-left: 5px solid var(--yesil);
+    padding: 12px 16px;
+}
+
+.eksiler {
+    border-left-color: var(--kirmizi);
+}
+
+.artilar h3,
+.eksiler h3 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.artilar ul,
+.eksiler ul {
+    padding-left: 18px;
+}
+
+.tablo-kutu {
+    overflow-x: auto;
+}
+
+.gereksinim-tablo {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--kart);
+    font-size: 0.93rem;
+}
+
+.gereksinim-tablo th,
+.gereksinim-tablo td {
+    text-align: left;
+    padding: 8px 12px;
+    border: 1px solid var(--cizgi);
+}
+
+.gereksinim-tablo thead th {
+    background-color: var(--siyah);
+    color: var(--beyaz);
+    font-family: var(--baslik-font);
+    font-size: 1.05rem;
+    text-transform: uppercase;
+}
+
+.gereksinim-tablo tbody th {
+    background-color: var(--zemin);
+    white-space: nowrap;
+}
+
+.detay-yan {
+    background-color: var(--kart);
+    border: 1px solid var(--cizgi);
+    padding: 14px 16px;
+    position: sticky;
+    top: 76px;
+}
+
+.ortalama {
+    margin-top: 10px;
+    color: var(--gri);
+}
+
+.ortalama strong {
+    color: var(--yazi);
+}
+
+#favoriBtn.secili {
+    background-color: var(--kart);
+    color: var(--yazi);
+    border: 1px solid var(--yazi);
+}
+
+.bos-sayfa {
+    padding: 50px 0;
+}
+
+.bos-sayfa p {
+    color: var(--gri);
+    margin: 8px 0 18px;
+}
+
+/* ---------- Büyük görüntü penceresi ---------- */
+.goruntu-pencere {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: rgba(0, 0, 0, 0.92);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.goruntu-pencere.acik {
+    display: flex;
+    animation: karartma 0.3s ease;
+}
+
+@keyframes karartma {
+    from { background-color: rgba(0, 0, 0, 0); }
+    to   { background-color: rgba(0, 0, 0, 0.92); }
+}
+
+/* pencere açılırken görüntü küçükten büyüyerek gelir */
+.goruntu-pencere.acik figure {
+    animation: buyume 0.3s ease;
+}
+
+@keyframes buyume {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.goruntu-pencere figure {
+    max-width: 1100px;
+    width: 100%;
+    text-align: center;
+}
+
+.goruntu-pencere img {
+    width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+}
+
+.goruntu-pencere figcaption {
+    color: #aaa;
+    margin-top: 8px;
+    font-size: 0.9rem;
+}
+
+.pencere-btn {
+    position: absolute;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    background-color: var(--koyu);
+    color: var(--beyaz);
+    border: none;
+    font-size: 1.7rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pencere-btn:hover {
+    background-color: var(--vurgu);
+}
+
+.pencere-btn.kapat   { top: 16px; right: 16px; }
+.pencere-btn.onceki  { left: 16px; top: 50%; transform: translateY(-50%); }
+.pencere-btn.sonraki { right: 16px; top: 50%; transform: translateY(-50%); }
+
+/* ---------- Puanlama sayfası ---------- */
+.metin-duzen {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 32px;
+}
+
+.metin-duzen h2 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+}
+
+.metin-duzen p {
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+}
+
+.renk-skala {
+    background-color: var(--kart);
+    border: 1px solid var(--cizgi);
+    padding: 16px;
+}
+
+.renk-skala h3 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.renk-skala ul {
+    list-style: none;
+}
+
+.renk-skala li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 0.93rem;
+}
+
+.renk-skala .puan-kutu {
+    width: 56px;
+    font-size: 1.1rem;
+}
+
+.kriterler {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 14px;
+    border: 1px solid var(--cizgi);
+}
+
+.kriter {
+    padding: 14px 16px;
+    border-right: 1px solid var(--cizgi);
+}
+
+.kriter:last-child {
+    border-right: none;
+}
+
+.kriter h3 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    color: var(--vurgu);
+    margin-bottom: 4px;
+}
+
+.kriter p {
+    font-size: 0.93rem;
+    color: var(--gri);
+}
+
+.sss {
+    margin-top: 12px;
+    border-top: 1px solid var(--cizgi);
+}
+
+.sss-madde {
+    border-bottom: 1px solid var(--cizgi);
+}
+
+.sss-soru {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 12px 0;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--yazi);
+    cursor: pointer;
+}
+
+.sss-soru::after {
+    content: "+";
+    float: right;
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.sss-madde.acik .sss-soru::after {
+    content: "\2212";
+}
+
+.sss-cevap {
+    display: none;
+    padding-bottom: 12px;
+    color: var(--gri);
+}
+
+.sss-madde.acik .sss-cevap {
+    display: block;
+}
+
+/* ---------- Form ---------- */
+.iletisim-duzen {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.form {
+    background-color: var(--kart);
+    border: 1px solid var(--cizgi);
+    padding: 22px;
+}
+
+.form-satir {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-bottom: 12px;
+}
+
+.form-grup {
+    display: flex;
+    gap: 14px;
+}
+
+.form label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 3px;
+}
+
+.form input,
+.form select,
+.form textarea {
+    border: 1px solid var(--input-kenar);
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: var(--kart);
+}
+
+.form input[type="range"] {
+    padding: 0;
+    border: none;
+    accent-color: var(--vurgu);
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+    outline: 2px solid var(--cizgi-kalin);
+    outline-offset: -1px;
+}
+
+.form .hatali-alan {
+    border-color: var(--kirmizi);
+    background-color: var(--hata-zemin);
+}
+
+.hata-yazi {
+    color: var(--hata-renk);
+    font-size: 0.85rem;
+    min-height: 1.1em;
+}
+
+.karakter-sayac {
+    color: var(--gri);
+    font-size: 0.8rem;
+    text-align: right;
+}
+
+.form-mesaj {
+    margin-top: 14px;
+}
+
+.form-mesaj.basarili {
+    padding: 10px 14px;
+    background-color: #eef9e6;
+    border-left: 5px solid var(--yesil);
+}
+
+.form-mesaj.hata {
+    padding: 10px 14px;
+    background-color: #fdecec;
+    border-left: 5px solid var(--kirmizi);
+}
+
+.bilgi-kutu {
+    border-top: 3px solid var(--cizgi-kalin);
+    padding-top: 10px;
+}
+
+.bilgi-kutu h2 {
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.bilgi-kutu p {
+    margin-bottom: 10px;
+    color: var(--gri);
+}
+
+.bilgi-kutu strong {
+    color: var(--yazi);
+}
+
+/* ---------- Alt bilgi ---------- */
+.site-footer {
+    background-color: var(--siyah);
+    color: #a5a5a5;
+    padding: 18px 0;
+    font-size: 0.88rem;
+}
+
+.footer-ic {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* ==========================================
+   Tablet
+   ========================================== */
+@media (max-width: 900px) {
+    .ana-duzen,
+    .detay-duzen,
+    .metin-duzen,
+    .iletisim-duzen,
+    .medya-duzen {
+        grid-template-columns: 1fr;
+    }
+
+    /* tablette ve telefonda yatay kapak resmi gizlenir, büyük görsel yeterli */
+    .ozet-panel .kapak {
+        display: none;
+    }
+
+    .kriterler {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .kriter:nth-child(2) {
+        border-right: none;
+    }
+
+    .kriter:nth-child(-n+2) {
+        border-bottom: 1px solid var(--cizgi);
+    }
+
+    .oyun-kart {
+        grid-template-columns: 200px 1fr;
+    }
+
+    /* puanlar kartın altına, yan yana dizilir */
+    .kart-puanlar {
+        grid-column: 1 / -1;
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .kart-puanlar .puan-listesi {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+    }
+
+    .kart-puanlar .puan-satir {
+        justify-content: flex-start;
+        flex-direction: row-reverse;
+        gap: 6px;
+    }
+
+    /* telefonda puanlar içeriğin üstünde */
+    .detay-yan {
+        position: static;
+        order: -1;
+    }
+}
+
+/* ==========================================
+   Telefon
+   ========================================== */
+@media (max-width: 700px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 63px;
+        left: 0;
+        right: 0;
+        background-color: var(--siyah);
+    }
+
+    .nav.open {
+        display: block;
+    }
+
+    .nav ul {
+        flex-direction: column;
+    }
+
+    .nav a {
+        line-height: 1;
+        padding: 14px 4%;
+        border-top: 1px solid var(--koyu);
+    }
+
+    .logo {
+        font-size: 1.35rem;
+    }
+
+    .oyun-kart {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .one-cikan h3 {
+        font-size: 1.5rem;
+    }
+
+    .detay-ust h1 {
+        font-size: 1.9rem;
+    }
+
+    .arti-eksi {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grup {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .arama-sirala,
+    .arama {
+        width: 100%;
+    }
+
+    .arama {
+        flex: 1;
+    }
+
+    .pencere-btn.onceki,
+    .pencere-btn.sonraki {
+        top: auto;
+        bottom: 20px;
+        transform: none;
+    }
+
+    .footer-ic {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .kriterler {
+        grid-template-columns: 1fr;
+    }
+
+    .kriter {
+        border-right: none;
+        border-bottom: 1px solid var(--cizgi);
+    }
+}
+
+
+/* İşletim sisteminde "animasyonları azalt" seçiliyse animasyonlar kapatılır */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================
+   Karanlık mod
+   <html data-tema="koyu"> olduğunda değişkenler koyu renklerle değişir
+   ========================================== */
+[data-tema="koyu"] {
+    --zemin: #151617;
+    --kart: #202124;
+    --yazi: #e6e6e6;
+    --gri: #a3a3a3;
+    --cizgi: #34363a;
+    --cizgi-kalin: #e6e6e6;
+    --input-kenar: #4a4c50;
+    --hata-zemin: #3a1d1d;
+    color-scheme: dark;   /* form elemanları ve kaydırma çubuğu da koyu olur */
+}
+
+[data-tema="koyu"] .form-mesaj.basarili {
+    background-color: #1f3316;
+}
+
+[data-tema="koyu"] .form-mesaj.hata {
+    background-color: #3a1d1d;
+}
+
+/* sadece sayfa içeriğindeki bağlantılar (menü hariç) koyu zeminde okunacak tonda açık mor olur */
+[data-tema="koyu"] main a {
+    color: #c4a5ff;
+}
+
+[data-tema="koyu"] .kirinti a {
+    color: #ddd;
+}
+
+[data-tema="koyu"] .hata-yazi {
+    color: #ff6b6b;
+}
+
+[data-tema="koyu"] .kart-magazalar a,
+[data-tema="koyu"] .sira-listesi a,
+[data-tema="koyu"] .kart-bilgi h3 a,
+[data-tema="koyu"] .one-cikan h3 a,
+[data-tema="koyu"] .favori-etiket {
+    color: var(--yazi);
+}
+
+[data-tema="koyu"] .magaza-btn,
+[data-tema="koyu"] .logo {
+    color: var(--beyaz);
+}
+
+/* tema değişirken renkler yumuşak geçsin */
+body,
+.yan-kutu,
+.one-cikan,
+.detay-yan,
+.form {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* ---------- Tema düğmesi ---------- */
+.tema-btn {
+    order: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-left: 10px;
+    background: none;
+    border: 1px solid #444;
+    color: #cfcfcf;
+    cursor: pointer;
+}
+
+.tema-btn:hover {
+    color: var(--beyaz);
+    border-color: var(--beyaz);
+}
+
+.tema-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* açık temada ay, koyu temada güneş simgesi görünür */
+.tema-btn .gunes,
+[data-tema="koyu"] .tema-btn .ay {
+    display: none;
+}
+
+[data-tema="koyu"] .tema-btn .gunes {
+    display: block;
+}
+
+.header-ic .nav {
+    order: 2;
+    margin-left: auto;
+}
+
+@media (max-width: 700px) {
+    .tema-btn {
+        margin-left: auto;
+        margin-right: 8px;
+    }
+
+    .menu-btn {
+        order: 4;
+    }
+}
+
+/* ==========================================
+   Hesap sistemi: üst menüdeki kullanıcı alanı
+   ========================================== */
+.kullanici-alani {
+    order: 3;
+    position: relative;
+    margin-left: 10px;
+}
+
+.tema-btn {
+    order: 4;
+}
+
+.giris-link {
+    display: block;
+    padding: 6px 14px;
+    border: 1px solid var(--vurgu);
+    color: var(--beyaz);
+    text-decoration: none;
+    font-family: var(--baslik-font);
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.giris-link:hover {
+    background-color: var(--vurgu);
+}
+
+.kullanici-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: 1px solid #444;
+    color: var(--beyaz);
+    padding: 3px 10px 3px 3px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.kullanici-btn:hover,
+.kullanici-btn[aria-expanded="true"] {
+    border-color: var(--beyaz);
+}
+
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background-color: var(--vurgu);
+    color: var(--beyaz);
+    font-family: var(--baslik-font);
+    font-size: 1.1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.avatar.buyuk {
+    width: 52px;
+    height: 52px;
+    font-size: 1.8rem;
+}
+
+/* açılır kullanıcı menüsü */
+.kullanici-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: 230px;
+    background-color: var(--kart);
+    border: 1px solid var(--cizgi);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    z-index: 20;
+}
+
+.kullanici-menu.acik {
+    display: block;
+    animation: menuAcilma 0.15s ease;
+}
+
+@keyframes menuAcilma {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.menu-baslik {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--cizgi);
+    font-weight: 600;
+    color: var(--yazi);
+}
+
+.menu-baslik small {
+    display: block;
+    font-weight: 400;
+    color: var(--gri);
+    font-size: 0.82rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kullanici-menu a,
+.kullanici-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 9px 14px;
+    background: none;
+    border: none;
+    color: var(--yazi);
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.kullanici-menu a:hover,
+.kullanici-menu button:hover {
+    background-color: var(--zemin);
+}
+
+.kullanici-menu button {
+    border-top: 1px solid var(--cizgi);
+    color: var(--hata-renk);
+    font-weight: 600;
+}
+
+[data-tema="koyu"] .kullanici-menu a {
+    color: var(--yazi);
+}
+
+/* ==========================================
+   Giriş / Kayıt sayfası
+   ========================================== */
+.giris-sayfa {
+    padding: 40px 0 60px;
+}
+
+.giris-kutu {
+    max-width: 520px;
+    margin: 0 auto;
+    background-color: var(--kart);
+    border: 1px solid var(--cizgi);
+    border-top: 4px solid var(--vurgu);
+}
+
+.sekmeler {
+    display: flex;
+    border-bottom: 1px solid var(--cizgi);
+}
+
+.sekme-btn {
+    flex: 1;
+    padding: 14px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    font-family: var(--baslik-font);
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--gri);
+    cursor: pointer;
+}
+
+.sekme-btn.aktif {
+    color: var(--yazi);
+    border-bottom-color: var(--vurgu);
+}
+
+.sekme-panel {
+    padding: 24px 26px 10px;
+    animation: belirme 0.3s ease;
+}
+
+.sekme-panel h1 {
+    font-size: 2rem;
+}
+
+.panel-aciklama {
+    color: var(--gri);
+    margin-bottom: 16px;
+}
+
+/* çerçevesiz form (kutunun içinde kullanılır) */
+.form.form-duz {
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.form-secenekler {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.onay-kutusu {
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400 !important;
+    cursor: pointer;
+}
+
+.onay-kutusu input {
+    accent-color: var(--vurgu);
+    width: 16px;
+    height: 16px;
+}
+
+.sifre-guc {
+    height: 5px;
+    background-color: var(--cizgi);
+    margin-top: 6px;
+}
+
+.sifre-guc span {
+    display: block;
+    height: 100%;
+    width: 0;
+    transition: width 0.3s, background-color 0.3s;
+}
+
+.sifre-guc-yazi,
+.bilgi-yazi {
+    font-size: 0.82rem;
+    color: var(--gri);
+}
+
+.gecis-yazi {
+    text-align: center;
+    margin: 16px 0 6px;
+}
+
+.demo-not {
+    margin: 0;
+    padding: 12px 26px 18px;
+    border-top: 1px solid var(--cizgi);
+}
+
+/* ==========================================
+   Hesap ayarları sayfası
+   ========================================== */
+.hesap-duzen {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 30px;
+    padding: 26px 0 50px;
+    align-items: start;
+}
+
+.hesap-menu {
+    position: sticky;
+    top: 80px;
+    background-color: var(--kart);
+    border: 1px solid var(--cizgi);
+    padding: 16px;
+}
+
+.hesap-kimlik {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--cizgi);
+}
+
+.hesap-kimlik strong {
+    display: block;
+    line-height: 1.2;
+}
+
+.hesap-kimlik small {
+    color: var(--gri);
+}
+
+.hesap-menu nav a {
+    display: block;
+    padding: 8px 10px;
+    color: var(--yazi);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+}
+
+.hesap-menu nav a:hover {
+    background-color: var(--zemin);
+    border-left-color: var(--vurgu);
+}
+
+.hesap-menu .btn {
+    margin-top: 14px;
+}
+
+.btn-ikincil {
+    background-color: transparent;
+    color: var(--yazi);
+    border: 1px solid var(--cizgi-kalin);
+}
+
+.btn-ikincil:hover {
+    background-color: var(--cizgi-kalin);
+    color: var(--kart);
+}
+
+.btn-kucuk {
+    padding: 6px 14px;
+    font-size: 1rem;
+}
+
+.btn-tehlike {
+    background-color: var(--kirmizi);
+}
+
+.hesap-bolum {
+    background-color: var(--kart);
+    border: 1px solid var(--cizgi);
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    scroll-margin-top: 80px;   /* sabit üst menünün altında kalmasın */
+}
+
+.hesap-bolum h2 {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.bolum-ust {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.bolum-ust h2 {
+    margin-bottom: 0;
+}
+
+.hesap-bolum.tehlike {
+    border-color: var(--kirmizi);
+    border-left-width: 5px;
+}
+
+.hesap-bolum.tehlike p {
+    color: var(--gri);
+    margin-bottom: 12px;
+}
+
+.hesap-liste {
+    list-style: none;
+}
+
+.hesap-liste li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--cizgi);
+}
+
+.hesap-liste li:last-child {
+    border-bottom: none;
+}
+
+.hesap-liste img {
+    width: 92px;
+    aspect-ratio: 460 / 215;
+    object-fit: cover;
+}
+
+.hesap-liste a {
+    flex-grow: 1;
+    font-weight: 600;
+    color: var(--yazi);
+    text-decoration: none;
+}
+
+.kaldir-btn {
+    background: none;
+    border: 1px solid var(--cizgi);
+    color: var(--gri);
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.kaldir-btn:hover {
+    border-color: var(--kirmizi);
+    color: var(--hata-renk);
+}
+
+.sikayet-tablo {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.sikayet-tablo th,
+.sikayet-tablo td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--cizgi);
+    vertical-align: top;
+}
+
+.sikayet-tablo th {
+    font-family: var(--baslik-font);
+    font-size: 1rem;
+    text-transform: uppercase;
+    color: var(--gri);
+}
+
+.sikayet-tablo td small {
+    display: block;
+    color: var(--gri);
+}
+
+/* şikayet durum etiketleri */
+.durum {
+    display: inline-block;
+    padding: 1px 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background-color: var(--zemin);
+    color: var(--yazi);
+    white-space: nowrap;
+}
+
+.durum-alındı        { background-color: #e3efff; color: #134a9c; }
+.durum-geri-çekildi  { background-color: var(--zemin); color: var(--gri); text-decoration: line-through; }
+
+[data-tema="koyu"] .durum-alındı { background-color: #1d2c44; color: #9cc3ff; }
+
+/* ==========================================
+   Şikayet sayfası
+   ========================================== */
+.adim-listesi {
+    padding-left: 20px;
+    margin-bottom: 16px;
+    color: var(--gri);
+}
+
+.adim-listesi li {
+    margin-bottom: 8px;
+}
+
+.kutu-not {
+    background-color: var(--kart);
+    border: 1px solid var(--cizgi);
+    padding: 12px;
+    font-size: 0.93rem;
+}
+
+#oturumBilgisi h3 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.son-sikayetler {
+    list-style: none;
+    margin-bottom: 8px;
+}
+
+.son-sikayetler li {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--cizgi);
+    font-size: 0.9rem;
+}
+
+.bildir {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--gri);
+}
+
+.site-footer a {
+    color: #ddd;
+}
+
+/* ---------- Hesap sayfaları: tablet ve telefon ---------- */
+@media (max-width: 900px) {
+    /* minmax(0, 1fr): içerik geniş olsa bile sütun ekrandan taşmaz */
+    .hesap-duzen {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hesap-menu {
+        position: static;
+    }
+
+    .hesap-menu nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .hesap-menu nav a {
+        border: 1px solid var(--cizgi);
+        padding: 5px 10px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .kullanici-alani {
+        margin-left: auto;
+    }
+
+    .tema-btn {
+        margin-left: 8px;
+    }
+
+    /* telefonda sadece baş harf görünür, isim gizlenir */
+    .kullanici-ad {
+        display: none;
+    }
+
+    .kullanici-btn {
+        padding: 3px;
+    }
+
+    .giris-link {
+        padding: 5px 10px;
+        font-size: 0.95rem;
+    }
+
+    .sekme-panel {
+        padding: 20px 18px 8px;
+    }
+
+    .demo-not {
+        padding: 12px 18px 16px;
+    }
+
+    .sikayet-tablo th:nth-child(3),
+    .sikayet-tablo td:nth-child(3) {
+        display: none;   /* dar ekranda "Oyun" sütunu gizlenir */
+    }
+}
+
+/* ==========================================
+   XP teması: başlık işaretleri ve kullanıcı seviyesi
+   ========================================== */
+
+/* bölüm başlıklarının önünde küçük altın kare (XP çubuğunun bir bölmesi gibi) */
+.kutu-baslik::before,
+.detay-bolum h2::before,
+.hesap-bolum h2::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+    background-color: var(--altin);
+    vertical-align: 2px;
+}
+
+.avatar {
+    box-shadow: inset 0 -3px 0 var(--altin);
+}
+
+/* seviye satırı: "Seviye 2 · Oyuncu" */
+.seviye-yazi {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--gri);
+    margin-top: 6px;
+}
+
+.seviye-yazi strong {
+    color: var(--vurgu);
+}
+
+[data-tema="koyu"] .seviye-yazi strong {
+    color: #c4a5ff;
+}
+
+/* küçük bölmeli XP çubuğu (menüde ve hesap sayfasında) */
+.xp-cubuk {
+    height: 8px;
+    margin-top: 4px;
+    background: repeating-linear-gradient(90deg, var(--cizgi) 0 18px, var(--kart) 18px 20px);
+}
+
+.xp-cubuk span {
+    display: block;
+    height: 100%;
+    background: repeating-linear-gradient(90deg, var(--altin) 0 18px, var(--kart) 18px 20px);
+    animation: xpDolma 1s ease-out;
+}
+
+.xp-kazanma {
+    list-style: none;
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--gri);
+}
+
+.xp-kazanma li {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+}
+
+.xp-kazanma b {
+    color: var(--yazi);
+}
+
+.hesap-seviye {
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--cizgi);
+}
