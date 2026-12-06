@@ -4,7 +4,7 @@ Web Programlama (MBLP213) dersi dönem sonu projesi.
 
 Tecrübe Puanı bir oyun inceleme sitesi. Her oyun için kendi incelememi, artı/eksi listesini, **Metacritic, IGN ve GameSpot puanlarını** ve **PC sistem gereksinimlerini** tek sayfada topladım. Amaç, bir oyunu almadan önce birkaç farklı siteyi gezmek yerine her şeyi tek yerden görebilmek.
 
-**İsim:** Oyunlardaki XP'den (tecrübe puanı) geliyor; oyunlara tecrübemize göre puan veriyoruz. Tasarım da buna göre: mor-altın renkler, XP logosu ve menünün altında bölmeli bir XP çubuğu.
+**İsim:** Oyunlardaki XP'den (tecrübe puanı) geliyor; oyunlara tecrübemize göre puan veriyoruz. Tasarım da buna göre: mor-altın renkler, XP logosu ve kullanıcı seviyesi (XP) sistemi.
 
 - **Canlı site:** https://enesfurkancetin.github.io/tecrube-puani/
 - **GitHub deposu:** https://github.com/enesfurkancetin/tecrube-puani
@@ -15,7 +15,7 @@ Tecrübe Puanı bir oyun inceleme sitesi. Her oyun için kendi incelememi, artı
 | Sayfa | Dosya | Açıklama |
 |---|---|---|
 | Ana Sayfa | `index.html` | Öne çıkan inceleme, son incelemeler; yan sütunda en yüksek puanlar ve favoriler |
-| Oyunlar | `oyunlar.html` | Tüm oyunlar; tür filtresi, arama ve sıralama |
+| Oyunlar | `oyunlar.html` | Tüm oyunlar; tür ve etiket filtresi, arama ve sıralama |
 | Oyun Detayı | `oyun.html?id=1` | Görsel galerisi, inceleme, kenarda puanlar, güncel fiyat, sistem gereksinimleri |
 | Puanlama | `hakkimizda.html` | Puanların nasıl verildiği, renk skalası, SSS |
 | Oyun Öner | `iletisim.html` | Doğrulamalı oyun öneri formu |
@@ -36,6 +36,8 @@ Tecrübe Puanı bir oyun inceleme sitesi. Her oyun için kendi incelememi, artı
 
 ### Oyunlar ve puanlar
 - Her oyunun kenarında 4 sitenin puanı; puanlar renklere ayrılıyor (yeşil 75+, sarı 50-74, kırmızı 0-49)
+- Site adına (Metacritic, IGN, GameSpot) tıklanınca oyunun o sitedeki sayfası yeni sekmede açılıyor
+- Oyun sayfasındaki etiketlere (ör. "Açık Dünya") tıklanınca aynı etiketli oyunlar listeleniyor (`oyunlar.html?etiket=...`)
 - Tek bir `oyun.html` sayfası, adresteki `?id=` değerine göre farklı oyunu gösteriyor
 - Minimum / önerilen PC sistem gereksinimleri tablosu
 - Tür filtresi, oyun/geliştirici adına göre arama, puana/yıla/ada göre sıralama
@@ -60,10 +62,11 @@ Site GitHub Pages'te sunucusuz çalıştığı için hesaplar gerçek bir verita
 - **Giriş yap:** e-posta veya kullanıcı adıyla. "Beni hatırla" seçiliyse `localStorage`, değilse `sessionStorage` kullanılır (sekme kapanınca oturum biter).
 - **Üst menü:** giriş yapınca isim ve açılır menü (Hesap ayarları, Favorilerim, Şikayetlerim, Şikayet / Destek, Çıkış yap).
 - **Hesap ayarları:** profil bilgilerini ve şifreyi değiştirme (eski şifre doğrulanır), favorileri kaldırma, şikayetleri görme / geri çekme, şifreyle onaylı hesap silme, çıkış. Giriş yapmadan açılmaz.
-- **Kullanıcı seviyesi (XP):** hesap açmak +100, favori eklemek +25, şikayet göndermek +40 XP kazandırır; her 150 XP'de seviye atlanır (Çaylak → Oyuncu → Tecrübeli → Usta → Efsane). Seviye ve XP çubuğu kullanıcı menüsünde ve hesap sayfasında görünür. Favoriler her kullanıcı için ayrı saklanır.
+- **Kullanıcı seviyesi (XP):** hesap açmak +100, favori eklemek +25, şikayet göndermek +40 XP kazandırır; her 150 XP'de seviye atlanır (Çaylak → Oyuncu → Tecrübeli → Usta → Efsane). Seviye, üst menüdeki kullanıcı butonunda küçük bir rozet ("Sv 2") olarak, ayrıntısı kullanıcı menüsünde ve hesap sayfasında görünür. Favoriler her kullanıcı için ayrı saklanır.
 - **Şikayet / Destek:** konu, ilgili oyun, başlık, açıklama ve e-posta; her şikayete `XP-1001` gibi takip numarası verilir. Oyun sayfasındaki "Bildir" bağlantısı formu o oyun seçili açar.
 
 ### Diğer
+- **Kaydırma çubuğu:** Menünün altındaki ince altın çubuk sayfa aşağı kaydırıldıkça dolar (en üstte %0, en altta %100).
 - **Karanlık mod:** Üst menüdeki ay/güneş düğmesiyle tema değişiyor; seçim `localStorage`'da saklanıyor.
 - **Mobil uyum:** hamburger menü, puanların kartın altına inmesi, tek sütun düzen.
 - **Lighthouse:** Erişilebilirlik ve SEO tüm sayfalarda 100.
@@ -90,7 +93,7 @@ tecrube-puani/
 │   ├── hesap.js
 │   ├── sikayet.js
 │   ├── anasayfa.js
-│   ├── oyunlar.js    (filtre, arama, sıralama)
+│   ├── oyunlar.js    (tür / etiket filtresi, arama, sıralama)
 │   ├── oyun.js       (detay sayfası, galeri, fiyat API'si, favoriler)
 │   └── form.js       (oyun öneri formu doğrulama)
 └── images/
