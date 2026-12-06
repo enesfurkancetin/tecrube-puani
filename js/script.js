@@ -23,6 +23,19 @@ temaBtn.addEventListener("click", function () {
     }
 });
 
+// Menünün altındaki çubuk: sayfanın ne kadarının okunduğunu gösterir (üstte %0, en altta %100)
+const ustMenu = document.querySelector(".site-header");
+
+function kaydirmaCubugunuGuncelle() {
+    const kaydirilabilir = document.documentElement.scrollHeight - window.innerHeight;
+    const oran = kaydirilabilir > 0 ? window.scrollY / kaydirilabilir : 0;
+    ustMenu.style.setProperty("--kaydirma", Math.min(Math.max(oran, 0), 1));
+}
+
+window.addEventListener("scroll", kaydirmaCubugunuGuncelle, { passive: true });
+window.addEventListener("resize", kaydirmaCubugunuGuncelle);
+kaydirmaCubugunuGuncelle();
+
 // Footer'daki yılı otomatik yazar
 document.getElementById("yil").textContent = new Date().getFullYear();
 

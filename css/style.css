@@ -70,14 +70,14 @@ h1, h2, h3 {
     z-index: 10;
 }
 
-/* Menünün altındaki XP çubuğu (oyunlardaki tecrübe çubuğu gibi bölmeli).
-   ::after boş çubuk, ::before dolu kısım. Giriş yapan kullanıcıda doluluk,
-   kullanıcının seviye ilerlemesini gösterir (--xp-doluluk, oturum.js ayarlar). */
+/* Menünün altındaki ince okuma çubuğu: sayfa aşağı kaydırıldıkça dolar.
+   En üstte %0, en altta %100. ::after boş çubuk, ::before dolu kısım.
+   Doluluk oranını script.js --kaydirma değişkeniyle (0 ile 1 arası) ayarlar. */
 .site-header::after {
     content: "";
     display: block;
-    height: 5px;
-    background: repeating-linear-gradient(90deg, var(--xp-bos) 0 38px, var(--siyah) 38px 40px);
+    height: 3px;
+    background-color: var(--xp-bos);
 }
 
 .site-header::before {
@@ -86,10 +86,11 @@ h1, h2, h3 {
     left: 0;
     bottom: 0;
     z-index: 1;
-    height: 5px;
-    width: var(--xp-doluluk, 100%);
-    background: repeating-linear-gradient(90deg, var(--altin) 0 38px, var(--siyah) 38px 40px);
-    animation: xpDolma 1.2s ease-out;
+    width: 100%;
+    height: 3px;
+    background-color: var(--altin);
+    transform: scaleX(var(--kaydirma, 0));
+    transform-origin: left;
 }
 
 @keyframes xpDolma {
@@ -2275,6 +2276,37 @@ body,
 
 [data-tema="koyu"] .seviye-yazi strong {
     color: #c4a5ff;
+}
+
+/* üst menüdeki kullanıcı butonunda küçük seviye rozeti */
+.xp-rozet {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding-left: 8px;
+    border-left: 1px solid #444;
+    line-height: 1;
+}
+
+.xp-rozet b {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--altin);
+    letter-spacing: 0.5px;
+}
+
+.mini-xp {
+    display: block;
+    width: 34px;
+    height: 3px;
+    background-color: var(--xp-bos);
+}
+
+.mini-xp span {
+    display: block;
+    height: 100%;
+    background-color: var(--altin);
 }
 
 /* küçük bölmeli XP çubuğu (menüde ve hesap sayfasında) */

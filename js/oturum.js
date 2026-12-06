@@ -120,18 +120,22 @@ function seviyeHTML(kullanici) {
         <div class="xp-cubuk" title="Sonraki seviyeye %${100 - bilgi.yuzde} kaldı"><span style="width: ${bilgi.yuzde}%"></span></div>`;
 }
 
-// Menünün altındaki büyük XP çubuğu: giriş yapan kullanıcının ilerlemesini gösterir
+// Üst menüdeki kullanıcı butonunda duran küçük seviye rozeti: "Sv 2" ve altında ince XP çubuğu
+function xpRozetiHTML(kullanici) {
+    const bilgi = seviyeBilgisi(kullaniciXP(kullanici));
+    return `
+        <span class="xp-rozet" title="Seviye ${bilgi.seviye} · ${bilgi.mevcut} / ${SEVIYE_BASINA_XP} XP">
+            <b>Sv ${bilgi.seviye}</b>
+            <span class="mini-xp"><span style="width: ${bilgi.yuzde}%"></span></span>
+        </span>`;
+}
+
+// Favori eklenince / şikayet gönderilince rozet yeniden çizilir
 function xpCubugunuGuncelle() {
     const kullanici = oturumdakiKullanici();
-    const ust = document.querySelector(".site-header");
-
-    if (kullanici) {
-        const bilgi = seviyeBilgisi(kullaniciXP(kullanici));
-        ust.style.setProperty("--xp-doluluk", bilgi.yuzde + "%");
-        ust.title = "Seviye " + bilgi.seviye + " · " + bilgi.mevcut + " / " + SEVIYE_BASINA_XP + " XP";
-    } else {
-        ust.style.removeProperty("--xp-doluluk");   // misafirde çubuk tam dolu (süs)
-        ust.removeAttribute("title");
+    const rozet = document.querySelector(".xp-rozet");
+    if (kullanici && rozet) {
+        rozet.outerHTML = xpRozetiHTML(kullanici);
     }
 }
 
@@ -154,6 +158,7 @@ function kullaniciAlaniniCiz() {
         <button class="kullanici-btn" id="kullaniciBtn" aria-expanded="false" aria-haspopup="true">
             <span class="avatar">${guvenliMetin(basHarf)}</span>
             <span class="kullanici-ad">${guvenliMetin(kullanici.kullaniciAdi)}</span>
+            ${xpRozetiHTML(kullanici)}
         </button>
         <div class="kullanici-menu" id="kullaniciMenu">
             <div class="menu-baslik">
